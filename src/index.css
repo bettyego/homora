@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F7F5F0;
+  --color-sand: #D8C8B5;
+  --color-sand-light: #EAE1D6;
+  --color-walnut: #49382C;
+  --color-walnut-dark: #3A2C22;
+  --color-charcoal: #292725;
+  --color-olive: #85836B;
+  --color-stone: #6E6862;
+  --color-line: #E4DDD3;
+
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-slide-in: slide-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.3s ease-out both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slide-in {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-ivory text-charcoal font-sans antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 { @apply font-serif tracking-tight; font-weight: 400; }
+  ::selection { @apply bg-sand text-charcoal; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@utility container-x { @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-10; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold tracking-wide transition duration-300 disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-walnut text-ivory hover:bg-charcoal; }
+@utility btn-light { @apply btn bg-ivory text-charcoal hover:bg-sand; }
+@utility btn-outline { @apply btn border border-charcoal/25 text-charcoal hover:border-charcoal hover:bg-charcoal hover:text-ivory; }
+@utility btn-outline-light { @apply btn border border-ivory/60 text-ivory hover:bg-ivory hover:text-charcoal; }
+@utility eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.25em] text-olive; }
+@utility link-underline { @apply relative after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-current after:transition-all after:duration-300 hover:after:w-full; }
+@utility field-label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-stone; }
+@utility field { @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-charcoal outline-none transition placeholder:text-stone/60 focus:border-walnut focus:ring-2 focus:ring-walnut/10; }
+@utility field-error { @apply border-red-400 focus:border-red-500 focus:ring-red-500/10; }
+@utility card { @apply rounded-2xl border border-line bg-white; }
